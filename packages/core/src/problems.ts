@@ -48,7 +48,7 @@ const NEW_SESSION = "Start a new chat in that folder. A session keeps the folder
 // Steps written for an editor chat, which make no sense in a terminal or to a calling agent.
 const CHAT_ONLY = new Set([RETRY, NEW_SESSION])
 
-/** The problem without its editor-chat steps, for capy-mcp-server and capy-cli. */
+/** The problem without its editor-chat steps, for capy-mcp-server and capyctl. */
 export const outsideChat = (problem: Problem): Problem => ({
   ...problem,
   steps: problem.steps.filter((s) => !CHAT_ONLY.has(s)).map((s) => s.replace(/ Then send your message again\.$/, ""))
@@ -174,7 +174,7 @@ export const notLinked = (input: {
   readonly device: DeviceKind | undefined
   /** Another folder on this computer that Capy links for the same repository. */
   readonly sameRepoRoot?: string | undefined
-  /** The package that shows the problem; capy-mcp-server and capy-cli name their own options. Default: capy-acp. */
+  /** The package that shows the problem; capy-mcp-server and capyctl name their own options. Default: capy-acp. */
   readonly product?: Product | undefined
 }): Problem =>
   input.sameRepoRoot !== undefined && input.product !== undefined && input.product.kind !== "acp"

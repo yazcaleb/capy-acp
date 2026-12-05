@@ -1,5 +1,5 @@
 /**
- * `capy-cli`: Capy threads from a terminal, a script or CI (cli.ts).
+ * `capyctl`: Capy threads from a terminal, a script or CI (cli.ts).
  * The build adds the `#!/usr/bin/env node` line (scripts/build.mjs).
  */
 import { fstatSync } from "node:fs"
@@ -18,7 +18,7 @@ const parsed = parseCommand(args)
 if (parsed.command === "setup") {
   const io = { readSecret: readSecretFromTerminal, write: (text: string) => void process.stdout.write(text), fetch }
   const code = await runSetup(config, io).catch((error: unknown) => (process.stdout.write(`${String(error)}\n`), 1))
-  if (code === 0) process.stdout.write("Next: run `npx -y capy-cli doctor` in a project folder to check the rest of the setup.\n")
+  if (code === 0) process.stdout.write("Next: run `npx -y capyctl doctor` in a project folder to check the rest of the setup.\n")
   process.exit(code)
 }
 

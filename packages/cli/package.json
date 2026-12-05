@@ -1,5 +1,5 @@
 {
-  "name": "capy-cli",
+  "name": "capyctl",
   "version": "0.1.0",
   "description": "Start, follow, message and stop Capy coding-agent threads from a terminal, a script or CI. A community project, not affiliated with Capy.",
   "keywords": [
@@ -20,7 +20,7 @@
   "author": "Yaz Caleb",
   "type": "module",
   "bin": {
-    "capy-cli": "./dist/bin.js"
+    "capyctl": "./dist/bin.js"
   },
   "files": [
     "dist",

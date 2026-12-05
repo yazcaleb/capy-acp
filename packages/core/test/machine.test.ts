@@ -304,7 +304,8 @@ describe("setupMachine", () => {
     expect(hung.log).toEqual([`start ${hung.binary} dock`, "stop dock"])
     expect(hung.sleeps()).toBe(PAIRING_LIMIT_MS / 1_000)
     expect(hung.output.join("")).toContain("did not finish within 15 minutes")
-  })
+    // The hung dock polls the device files 900 times: about half a second alone, but more than 5 under a loaded run.
+  }, 30_000)
 
   it("kills a dock that does not stop when asked, and links nothing while a dock still runs", async () => {
     const killed = fakeMachine({ installed: true, answers: [false], stops: "killed" })

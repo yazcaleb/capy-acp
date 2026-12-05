@@ -14,9 +14,9 @@ export const PRODUCT: Product = {
   env: "this MCP server's env (the `env` of its entry in the MCP client's config)",
   version: AGENT_VERSION,
   setup: "npx -y capy-mcp-server --setup",
-  // The server has no doctor and no thread list of its own; capy-cli has both, with the same API key.
+  // The server has no doctor and no thread list of its own; capyctl has both, with the same API key.
   // forTools (mcp.ts) points a calling agent at list_threads instead of this command.
-  doctor: "npx -y capy-cli doctor",
-  threads: "npx -y capy-cli threads",
+  doctor: "npx -y capyctl doctor",
+  threads: "npx -y capyctl threads",
   latest: "npx -y capy-mcp-server@latest"
 }

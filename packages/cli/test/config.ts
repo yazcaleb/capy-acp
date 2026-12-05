@@ -1,4 +1,4 @@
-/** The core's config, read as capy-cli (the package's Product). */
+/** The core's config, read as capyctl (the package's Product). */
 import { readConfig as readFor } from "@capy-acp/core/config.js"
 import { PRODUCT } from "../src/version.js"
 

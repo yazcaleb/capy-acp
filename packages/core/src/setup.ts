@@ -1,5 +1,5 @@
 /**
- * Setup (`capy-acp --setup`, `capy-mcp --setup` and `capy-cli setup`): saves the Capy API key that all
+ * Setup (`capy-acp --setup`, `capy-mcp --setup` and `capyctl setup`): saves the Capy API key that all
  * three share on this machine, then gives the machine a Capy device if it has none. ACP clients run
  * `capy-acp --setup` as the agent's terminal auth method; people can run each one directly too.
  * The key is checked against Capy before it is saved, and is never printed.

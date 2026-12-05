@@ -17,7 +17,7 @@ afterEach(() => {
 
 /** A config that finds no Capy device and no key on this computer. */
 const config = () => {
-  const home = mkdtempSync(join(tmpdir(), "capy-cli-"))
+  const home = mkdtempSync(join(tmpdir(), "capyctl-"))
   dirs.push(home)
   return readConfig({
     CAPY_HOME: join(home, "capy"),
@@ -179,8 +179,8 @@ describe("help and usage", () => {
     expect(run).toMatchObject({ code: 0, out: COMMAND_HELP.run, err: "" })
     expect(run.out).toContain("--machine-size <size>")
     expect((await cli(["help"])).out).toBe(HELP)
-    expect(HELP).toContain("npx -y capy-cli setup")
-    expect(HELP).toContain("npx -y capy-cli run [options] <task...>")
+    expect(HELP).toContain("npx -y capyctl setup")
+    expect(HELP).toContain("npx -y capyctl run [options] <task...>")
   })
 
   it("exits 2 with usage on stderr, or as an NDJSON error with --json", async () => {
@@ -191,11 +191,11 @@ describe("help and usage", () => {
     expect(topic).toMatchObject({ code: 2, err: `No command is called "bogus".\n\n${HELP}` })
     const bad = await cli(["run", "--where", "moon", "x"])
     expect(bad).toMatchObject({ code: 2, out: "" })
-    expect(bad.err).toContain("npx -y capy-cli help run")
+    expect(bad.err).toContain("npx -y capyctl help run")
     const json = await cli(["run", "--where", "moon", "--json", "x"])
     expect(json.code).toBe(2)
     expect(lines(json.out)).toEqual([
-      expect.objectContaining({ type: "error", title: "Fix the command", nextAction: { kind: "run_command", command: "npx -y capy-cli help run" } })
+      expect.objectContaining({ type: "error", title: "Fix the command", nextAction: { kind: "run_command", command: "npx -y capyctl help run" } })
     ])
   })
 
@@ -221,7 +221,7 @@ describe("run", () => {
     expect(result.err).toContain("Capy is done.\nThread: jam_new (Fix the flaky test)\n")
     expect(result.err).toContain("Pull request: https://github.com/acme/app/pull/7\n")
     expect(result.err).toContain("Open: https://capy.ai/thread/jam_new\n")
-    expect(result.err).toContain('Send:   npx -y capy-cli send jam_new "<message>"')
+    expect(result.err).toContain('Send:   npx -y capyctl send jam_new "<message>"')
     expect(result.err).not.toContain("\x1b[")
   })
 
@@ -248,7 +248,7 @@ describe("run", () => {
     const result = await cli(["run", "--detach", "--where", "cloud", "--project", "App", "go"])
     expect(result).toMatchObject({ code: 0, out: "jam_new\n" })
     expect(result.log.opens).toBe(0)
-    expect(result.err).toContain("Follow: npx -y capy-cli follow jam_new")
+    expect(result.err).toContain("Follow: npx -y capyctl follow jam_new")
   })
 
   it("prints NDJSON with a type on every line and a final report", async () => {
@@ -274,7 +274,7 @@ describe("run", () => {
     const text = await cli(["run", "--where", "cloud", "--project", "App", "go"], { failWith })
     expect(text.code).toBe(1)
     expect(text.err).toContain("Add your Capy API key.")
-    expect(text.err).toContain("Next: Ask the person to run `npx -y capy-cli setup` in a terminal, or to set CAPY_API_KEY in the shell or CI job that runs capy-cli.")
+    expect(text.err).toContain("Next: Ask the person to run `npx -y capyctl setup` in a terminal, or to set CAPY_API_KEY in the shell or CI job that runs capyctl.")
     expect(text.err).not.toContain("MCP server")
     const json = await cli(["run", "--json", "--where", "cloud", "--project", "App", "go"], { failWith })
     expect(json.code).toBe(1)
@@ -301,7 +301,7 @@ describe("follow, status, send, stop and threads", () => {
     expect(result.err).toContain("Capy needs you.")
     expect(result.err).toContain("Capy asks (environment): Add STRIPE_KEY")
     // Following again would return at once: the answer is the next step.
-    expect(result.err).toContain('Answer: npx -y capy-cli send jam_1 "<answer>"')
+    expect(result.err).toContain('Answer: npx -y capyctl send jam_1 "<answer>"')
     expect(result.err).not.toContain("Follow:")
   })
 
@@ -329,7 +329,7 @@ describe("follow, status, send, stop and threads", () => {
     const result = await pending
     expect(result.code).toBe(130)
     expect(result.log.interrupts).toEqual([])
-    expect(result.err).toContain("Stopped following. The thread keeps running on Capy.\nFollow: npx -y capy-cli follow jam_1\nStop:   npx -y capy-cli stop jam_1")
+    expect(result.err).toContain("Stopped following. The thread keeps running on Capy.\nFollow: npx -y capyctl follow jam_1\nStop:   npx -y capyctl stop jam_1")
     press()
     expect(result.exits).toEqual([130])
   })
@@ -344,7 +344,7 @@ describe("follow, status, send, stop and threads", () => {
     expect(result.log.creates).toHaveLength(1)
     expect(result.log.opens).toBe(0)
     expect(result.err).toContain("Started thread jam_new.")
-    expect(result.err).toContain("Stop:   npx -y capy-cli stop jam_new")
+    expect(result.err).toContain("Stop:   npx -y capyctl stop jam_new")
   })
 
   it("prints status with the last reply on stdout", async () => {
@@ -358,11 +358,11 @@ describe("follow, status, send, stop and threads", () => {
     const queued = await cli(["send", "jam_1", "Also", "fix", "lint", "--json"])
     expect(queued.code).toBe(0)
     expect(queued.log.sends).toEqual(["Also fix lint"])
-    expect(lines(queued.out)[0]).toMatchObject({ type: "sent", id: "jam_1", nextAction: { kind: "run_command", command: "npx -y capy-cli follow jam_1 --json" } })
+    expect(lines(queued.out)[0]).toMatchObject({ type: "sent", id: "jam_1", nextAction: { kind: "run_command", command: "npx -y capyctl follow jam_1 --json" } })
     // The thread's status is from before Capy read the message, so the summary does not say it is done.
     const text = await cli(["send", "jam_1", "more", "please"])
     expect(text.err).toContain("Capy has the message.\nThread: jam_1")
-    expect(text.err).toContain("Follow: npx -y capy-cli follow jam_1")
+    expect(text.err).toContain("Follow: npx -y capyctl follow jam_1")
     expect(text.err).not.toContain("Capy is done.")
     const stopped = await cli(["stop", "jam_1"])
     expect(stopped).toMatchObject({ code: 0 })
@@ -390,10 +390,10 @@ describe("doctor", () => {
       const text = output.join("")
       expect(code).toBe(1)
       expect(text).toContain("FAIL  Add your Capy API key.")
-      expect(text).toContain("Run `npx -y capy-cli setup` in a terminal and paste the key")
-      expect(text).toContain("You can also set `CAPY_API_KEY` in the shell or CI job that runs capy-cli.")
+      expect(text).toContain("Run `npx -y capyctl setup` in a terminal and paste the key")
+      expect(text).toContain("You can also set `CAPY_API_KEY` in the shell or CI job that runs capyctl.")
       expect(text).toContain("FAIL  Start Capy on this computer.")
-      expect(text).toContain("2 problems to fix. Then run `npx -y capy-cli doctor` again.")
+      expect(text).toContain("2 problems to fix. Then run `npx -y capyctl doctor` again.")
       expect(text).not.toContain("Send your message again")
       expect(text).not.toContain("Sign in for this agent")
       expect(text).not.toContain("agent's environment")

@@ -79,7 +79,7 @@ describe("resolveWorkspace", () => {
         expect.stringContaining("CAPY_ACP_ALLOW_WORKTREE_FALLBACK=1")
       ]
     })
-    // capy-mcp-server and capy-cli name their own options, not an editor chat.
+    // capy-mcp-server and capyctl name their own options, not an editor chat.
     const product = (kind: "mcp" | "cli") => ({ name: `capy-${kind}`, kind, env: "env", version: "0", setup: "setup", doctor: "doctor", threads: "threads", latest: "latest" })
     const other = [{ root: "/w/other", repos: ["acme/app"] }]
     expect(refusal({ device: "desktop", linked: other, product: product("mcp") })?.steps).toEqual([

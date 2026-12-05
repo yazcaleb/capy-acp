@@ -6,32 +6,32 @@ import { homedir } from "node:os"
 import { join, posix, win32 } from "node:path"
 
 /**
- * The published package that runs this shared code: capy-acp, capy-mcp-server or capy-cli. The core is
+ * The published package that runs this shared code: capy-acp, capy-mcp-server or capyctl. The core is
  * bundled into each, so texts that name the tool or one of its commands take them from here.
  */
 export interface Product {
-  /** The npm package, such as `capy-cli`. */
+  /** The npm package, such as `capyctl`. */
   readonly name: string
   /**
    * Where its texts reach the person: an editor chat (`acp`), a calling agent (`mcp`), or a terminal or
    * CI log (`cli`). Only the chat gets steps such as "Send your message again."
    */
   readonly kind: "acp" | "mcp" | "cli"
-  /** Where the person sets `CAPY_API_KEY` and the other env vars, such as "the shell or CI job that runs capy-cli". */
+  /** Where the person sets `CAPY_API_KEY` and the other env vars, such as "the shell or CI job that runs capyctl". */
   readonly env: string
   readonly version: string
-  /** Saves the shared Capy API key and sets up a Capy device, such as `npx -y capy-cli setup`. */
+  /** Saves the shared Capy API key and sets up a Capy device, such as `npx -y capyctl setup`. */
   readonly setup: string
   /** Checks the setup for a folder and prints this computer's Capy device id. */
   readonly doctor: string
   /** Lists recent threads. */
   readonly threads: string
-  /** Runs the newest version, such as `npx -y capy-cli@latest`. */
+  /** Runs the newest version, such as `npx -y capyctl@latest`. */
   readonly latest: string
 }
 
 /** How texts name the key. All three packages read the same key file, so one setup serves them all. */
-export const SHARED_KEY = "the Capy API key that capy-acp, capy-mcp-server and capy-cli share"
+export const SHARED_KEY = "the Capy API key that capy-acp, capy-mcp-server and capyctl share"
 
 export interface AdapterConfig {
   readonly product: Product

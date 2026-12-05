@@ -1,5 +1,5 @@
 /**
- * The device step of setup (`capy-acp --setup`, `capy-mcp --setup` and `capy-cli setup`): a computer
+ * The device step of setup (`capy-acp --setup`, `capy-mcp --setup` and `capyctl setup`): a computer
  * without a Capy device gets one with Capy's own Dock CLI (https://docs.capy.ai/dock), and a user
  * service keeps it running.
  *

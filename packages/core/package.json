@@ -2,7 +2,7 @@
   "name": "@capy-acp/core",
   "version": "0.0.0",
   "private": true,
-  "description": "Code that capy-acp, capy-mcp-server and capy-cli share. Never published: each of them bundles it at build time.",
+  "description": "Code that capy-acp, capy-mcp-server and capyctl share. Never published: each of them bundles it at build time.",
   "license": "MIT",
   "type": "module",
   "exports": {

@@ -64,7 +64,7 @@ message or in `AGENTS.md`, or change the Capy settings. The Capy docs say that C
 - A Capy API key. Create one in the Capy app under Settings, then API. To save it, run `npx -y capy-acp --setup`. The command
   checks the key with Capy and writes it to `~/.config/capy-acp/api-key` with mode 0600. It also reads the key from a pipe,
   for scripts: `capy-acp --setup < key-file`. You can also set `CAPY_API_KEY`. The key is shared with
-  [capy-mcp-server](../mcp#readme) and [capy-cli](../cli#readme).
+  [capy-mcp-server](../mcp#readme) and [capyctl](../cli#readme).
 
 ## Setup
 
@@ -99,7 +99,7 @@ The other [settings](#settings) go in the same list.
 run that copy:
 
 ```sh
-npm install --prefix ~/.local/opt/capy-acp capy-acp@0.3.0
+npm install --prefix ~/.local/opt/capy-acp capy-acp@0.3.1
 ```
 
 Then set the command to `node` with the argument `~/.local/opt/capy-acp/node_modules/capy-acp/dist/bin.js`, as an absolute
@@ -202,7 +202,7 @@ client. [`docs/design.md`](../../docs/design.md) explains how the adapter works 
 ## Related
 
 - [capy-mcp-server](../mcp#readme): Capy threads as tools for Claude Code, Codex, Cursor, Grok and Conductor.
-- [capy-cli](../cli#readme): Capy threads from a terminal or a CI job.
+- [capyctl](../cli#readme): Capy threads from a terminal or a CI job.
 
 ## License
 

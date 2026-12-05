@@ -15,7 +15,7 @@ export const PRODUCT: Product = {
   version: AGENT_VERSION,
   setup: "npx -y capy-acp --setup",
   doctor: "npx -y capy-acp --doctor",
-  // The ACP adapter lists no threads; capy-cli does, with the same API key.
-  threads: "npx -y capy-cli threads",
+  // The ACP adapter lists no threads; capyctl does, with the same API key.
+  threads: "npx -y capyctl threads",
   latest: "npx -y capy-acp@latest"
 }

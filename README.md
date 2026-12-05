@@ -9,9 +9,9 @@ project: Capy did not make it.
 |---|---|---|
 | [capy-acp](packages/acp#readme) | Editors that speak the Agent Client Protocol: T3 Code, Zed, JetBrains IDEs | `npx -y capy-acp --setup` |
 | [capy-mcp-server](packages/mcp#readme) | Agents: Claude Code, Codex, Cursor, Grok Build, Grok Bot, Conductor | `claude mcp add capy -s user -- npx -y capy-mcp-server` |
-| [capy-cli](packages/cli#readme) | Terminals, scripts and CI jobs | `npx -y capy-cli run "<task>"` |
+| [capyctl](packages/cli#readme) | Terminals, scripts and CI jobs | `npx -y capyctl run "<task>"` |
 
-They share one setup. `--setup` (or `capy-cli setup`) saves your Capy API key once for all three. On a computer without
+They share one setup. `--setup` (or `capyctl setup`) saves your Capy API key once for all three. On a computer without
 a Capy device, it can install and pair Capy's headless [`capy dock`](https://docs.capy.ai/dock), and you approve the
 pairing on capy.ai.
 

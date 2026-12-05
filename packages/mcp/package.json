@@ -1,6 +1,6 @@
 {
   "name": "capy-mcp-server",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "An MCP server that lets coding agents such as Claude Code, Codex and Cursor start Capy coding-agent threads, wait for them and read their results. A community project, not affiliated with Capy.",
   "keywords": [
     "mcp",

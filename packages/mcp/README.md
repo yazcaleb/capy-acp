@@ -84,7 +84,7 @@ Grok Bot and other hosted agents run the server on their own computer, which has
 repository. Point the server at a device that you already have, such as a server that runs `capy dock`:
 
 1. On the computer with the device, run `npx -y capy-mcp-server --setup`. It prints the device id:
-   `Capy device on this computer: device_…`. (`npx -y capy-cli doctor` prints it too.)
+   `Capy device on this computer: device_…`. (`npx -y capyctl doctor` prints it too.)
 2. Add the server to the hosted agent with these environment variables:
    - `CAPY_API_KEY`: a key for a Capy [service user](https://docs.capy.ai/admin/members), not your personal key
    - `CAPY_DEVICE_ID`: the device id from step 1
@@ -97,7 +97,7 @@ Capy then makes a worktree from GitHub on that device, and the thread costs no m
 
 | Variable | Default | What it does |
 |---|---|---|
-| `CAPY_API_KEY` | the key saved by `--setup` | The Capy API key. capy-acp, capy-mcp-server and capy-cli share the saved key |
+| `CAPY_API_KEY` | the key saved by `--setup` | The Capy API key. capy-acp, capy-mcp-server and capyctl share the saved key |
 | `CAPY_DEVICE_ID` | this computer's device | The Capy device to run on |
 | `CAPY_API_URL` | `https://api.capy.ai/api/v1` | The Capy API |
 
@@ -111,6 +111,6 @@ Capy then makes a worktree from GitHub on that device, and the thread costs no m
 ## Related
 
 - [capy-acp](../acp#readme): Capy in editors that speak the Agent Client Protocol (T3 Code, Zed, JetBrains).
-- [capy-cli](../cli#readme): Capy threads from a terminal or a CI job.
+- [capyctl](../cli#readme): Capy threads from a terminal or a CI job.
 
 MIT license.

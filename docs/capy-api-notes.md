@@ -3,7 +3,7 @@
 Feedback on the Capy public API from building three clients on it: [capy-acp](../packages/acp#readme), which runs Capy
 threads from any Agent Client Protocol (ACP) editor (T3 Code, Zed, JetBrains IDEs, Neovim, Emacs);
 [capy-mcp-server](../packages/mcp#readme), which lets other agents (Claude Code, Codex, Cursor, Grok, Conductor's agents) hand
-work to Capy threads; and [capy-cli](../packages/cli#readme), for terminals and CI. The threads run on the user's own
+work to Capy threads; and [capyctl](../packages/cli#readme), for terminals and CI. The threads run on the user's own
 computer as Capy device threads, or on Capy cloud machines when the user asks for one.
 
 These are community projects. Capy did not make them.
@@ -184,7 +184,7 @@ worktree in the private worktree list in `~/.capy/device/workspaces.json` (by `c
   the dock still say `~/.capy/worktrees`.
 - A thread can move to the cloud (since 0.4.2) and, since 0.9.0, to another device ("Continue on"). The API does not report the move, so a
   client can keep watching a folder that the thread left.
-- capy-mcp-server's `get_thread` and `capy-cli status` know where a thread runs only if they started it in the same
+- capy-mcp-server's `get_thread` and `capyctl status` know where a thread runs only if they started it in the same
   process. For any other thread they cannot tell an agent whether its edits are on this computer, on another device or in
   the cloud.
 
@@ -254,7 +254,7 @@ person approves the code on capy.ai ("This code is on a machine I am setting up 
 a code someone sent you." Since 0.9.2, the dock then asks in the terminal: "Continue only if you approved this code
 yourself. Pair this machine with <organization>?", and the default answer is No. That design is right for a person at a laptop: it keeps a phished code from pairing an
 attacker's machine. But it means no machine can become a device without a person present: a CI runner, a VM made from an
-image, or the cloud computer of a hosted agent. `capy-acp --setup` (and `capy-mcp-server --setup`, `capy-cli setup`)
+image, or the cloud computer of a hosted agent. `capy-acp --setup` (and `capy-mcp-server --setup`, `capyctl setup`)
 installs the dock with Capy's own installer, starts the pairing in the person's terminal, links the folder and installs a
 user service. It cannot do the approval, and it should not try.
 
@@ -378,11 +378,11 @@ these, and the tests cover them with a fake transport.
   shows that the device files above are unchanged.
 - **Re-check, 2026-11-25:** every claim in this file, against `openapi.json`, the docs pages and read-only API calls.
 - **MCP server and CLI, 2026-11-26:** Claude Code 2.1.330 calling capy-mcp-server's tools; the MCP server in an empty home
-  folder with `CAPY_DEVICE_ID` (a remote device worktree); capy-cli in worktree mode; and one cloud thread on Particle-1 on
+  folder with `CAPY_DEVICE_ID` (a remote device worktree); capyctl in worktree mode; and one cloud thread on Particle-1 on
   a small machine. The desktop app 0.6.0 on Linux was the device.
-- **A fresh computer, 2026-11-28:** `capy-cli setup` in a new Debian container with no Capy files. It kept the key from
+- **A fresh computer, 2026-11-28:** `capyctl setup` in a new Debian container with no Capy files. It kept the key from
   `CAPY_API_KEY`, ran Capy's installer (`capy dock` 0.9.2), paired after the approval on capy.ai and the Yes in the
-  terminal, and linked the clone. Then `capy-cli run` in that clone ran a thread in a worktree on the new device.
+  terminal, and linked the clone. Then `capyctl run` in that clone ran a thread in a worktree on the new device.
 
 How the adapter works around each gap (diffs, sessions, reconnects, cancel) is in [design.md](design.md). The test
 suite replays the recordings through a fake Capy client. If a change ships behind a flag, I can run it against the

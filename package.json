@@ -1,7 +1,7 @@
 {
   "name": "capy-acp-monorepo",
   "private": true,
-  "description": "capy-acp, capy-mcp-server and capy-cli: Capy coding-agent threads from ACP clients, MCP clients and the terminal. A community project, not affiliated with Capy.",
+  "description": "capy-acp, capy-mcp-server and capyctl: Capy coding-agent threads from ACP clients, MCP clients and the terminal. A community project, not affiliated with Capy.",
   "homepage": "https://github.com/yazcaleb/capy-acp#readme",
   "bugs": "https://github.com/yazcaleb/capy-acp/issues",
   "repository": {

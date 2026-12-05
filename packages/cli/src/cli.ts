@@ -1,8 +1,8 @@
 /**
- * `capy-cli run|threads|status|follow|send|stop|setup|doctor`: Capy threads from a terminal, a script
+ * `capyctl run|threads|status|follow|send|stop|setup|doctor`: Capy threads from a terminal, a script
  * or another agent.
  *
- * Reply text goes to stdout and activity to stderr, so `capy-cli run ... > reply.md` keeps only the
+ * Reply text goes to stdout and activity to stderr, so `capyctl run ... > reply.md` keeps only the
  * reply. `--json` prints NDJSON on stdout instead: every line has a `type`, and an error carries a
  * `nextAction`. The exit code says how the thread ended (see HELP). The first Ctrl+C stops following
  * and leaves the thread running; the second exits at once.
@@ -31,22 +31,22 @@ import type { ProjectSummary } from "@capy-acp/core/workspace.js"
 import { Effect, type Layer } from "effect"
 import { AGENT_NAME, AGENT_VERSION } from "./version.js"
 
-const CMD = "npx -y capy-cli"
+const CMD = "npx -y capyctl"
 
 export const HELP = `${AGENT_NAME} ${AGENT_VERSION}: runs Capy coding-agent threads from a terminal, a script or CI.
 A community project. Not made, endorsed or supported by Capy.
 
 Usage:
-  npx -y capy-cli run [options] <task...>     Start a thread and stream its reply.
-  npx -y capy-cli threads [options]           List recent threads.
-  npx -y capy-cli status <thread-id>          Show a thread: status, last reply, pull requests.
-  npx -y capy-cli follow <thread-id>          Stream a thread until its run ends.
-  npx -y capy-cli send <thread-id> <text...>  Send a message to a thread.
-  npx -y capy-cli stop <thread-id>            Stop the current run of a thread.
-  npx -y capy-cli setup                       Save a Capy API key on this machine, and set up a Capy device.
-  npx -y capy-cli doctor [folder]             Check the setup for a folder (default: this folder).
-  npx -y capy-cli help <command>              Show the options of a command.
-  npx -y capy-cli --version
+  npx -y capyctl run [options] <task...>     Start a thread and stream its reply.
+  npx -y capyctl threads [options]           List recent threads.
+  npx -y capyctl status <thread-id>          Show a thread: status, last reply, pull requests.
+  npx -y capyctl follow <thread-id>          Stream a thread until its run ends.
+  npx -y capyctl send <thread-id> <text...>  Send a message to a thread.
+  npx -y capyctl stop <thread-id>            Stop the current run of a thread.
+  npx -y capyctl setup                       Save a Capy API key on this machine, and set up a Capy device.
+  npx -y capyctl doctor [folder]             Check the setup for a folder (default: this folder).
+  npx -y capyctl help <command>              Show the options of a command.
+  npx -y capyctl --version
 
 The key is ${SHARED_KEY}: CAPY_API_KEY, else ~/.config/capy-acp/api-key.
 
@@ -239,7 +239,7 @@ const threadIdOf = (positionals: ReadonlyArray<string>, command: CommandName): s
   return id
 }
 
-/** Parses the arguments after `capy-cli`. Pure: never reads stdin or the environment. */
+/** Parses the arguments after `capyctl`. Pure: never reads stdin or the environment. */
 export const parseCommand = (args: ReadonlyArray<string>): Parsed => {
   const [name = "", ...rest] = args
   if (args.length === 0 || ((name === "--help" || name === "-h") && rest.length === 0)) return { command: "help", topic: undefined }
@@ -653,7 +653,7 @@ export interface DoctorIo {
 }
 
 /**
- * `capy-cli doctor [folder]`: the checks that `run` needs with its default, a worktree on this
+ * `capyctl doctor [folder]`: the checks that `run` needs with its default, a worktree on this
  * computer's Capy device. Returns the exit code: 0 when nothing needs a fix. Read only.
  */
 export const runDoctor = async (config: AdapterConfig, folder: string, io: DoctorIo): Promise<number> => {

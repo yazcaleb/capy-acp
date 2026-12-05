@@ -1,5 +1,5 @@
 /**
- * The setup checks that `capy-acp --doctor` and `capy-cli doctor` share: the API key, this computer's
+ * The setup checks that `capy-acp --doctor` and `capyctl doctor` share: the API key, this computer's
  * Capy device, and the folder's project and link. Read only: they save nothing and start no thread.
  */
 import { describeError, isCapyError } from "./capy/client.js"

@@ -1,12 +1,12 @@
 <img src="https://raw.githubusercontent.com/yazcaleb/capy-acp/main/assets/icon.svg" width="64" height="64" alt="">
 
-# capy-cli
+# capyctl
 
 [Capy](https://capy.ai) threads from a terminal, a script or a CI job. Start a thread, watch Capy work, answer its
 questions, and get the pull request, without leaving the shell.
 
 ```console
-$ npx -y capy-cli run "Read scripts/ and README.md, then reply in two sentences: what this repository is for, and one small improvement you would make. Do not change any files."
+$ npx -y capyctl run "Read scripts/ and README.md, then reply in two sentences: what this repository is for, and one small improvement you would make. Do not change any files."
 Started thread jam_01K9Z…. Capy works in its own git worktree on this computer (under ~/.capy/worktrees by default), not in your folder.
 Open: https://capy.ai/thread/jam_01K9Z…
 - Capy is working
@@ -21,20 +21,20 @@ change any files.
 Capy is done.
 Device: device_01K8…
 Cost so far: $0.00 in Capy credits.
-Send:   npx -y capy-cli send jam_01K9Z… "<message>"
+Send:   npx -y capyctl send jam_01K9Z… "<message>"
 ```
 
 A real run, shortened. The reply is on stdout and the rest on stderr, so the two may interleave differently in your
 terminal.
 
-capy-cli is an independent project. Capy did not make it.
+capyctl is an independent project. Capy did not make it.
 
 ## Start
 
 1. Get a Capy API key from [capy.ai/settings/api](https://capy.ai/settings/api), then save it:
 
    ```bash
-   npx -y capy-cli setup
+   npx -y capyctl setup
    ```
 
    On a computer without a Capy device, setup can also install and pair Capy's headless
@@ -43,10 +43,10 @@ capy-cli is an independent project. Capy did not make it.
 2. In a clone of a repository that is in a Capy project, run a task:
 
    ```bash
-   npx -y capy-cli run "Add a --dry-run flag to the deploy script"
+   npx -y capyctl run "Add a --dry-run flag to the deploy script"
    ```
 
-`npx -y capy-cli doctor` checks the key, the device and the folder, and says how to fix what is missing.
+`npx -y capyctl doctor` checks the key, the device and the folder, and says how to fix what is missing.
 
 ## Commands
 
@@ -61,7 +61,7 @@ capy-cli is an independent project. Capy did not make it.
 | `setup`, `doctor` | Save the key and set up a device, or check the setup |
 | `help <command>` | The options of a command |
 
-The reply goes to stdout, and what Capy does goes to stderr, so `capy-cli run "..." > reply.md` saves only the reply.
+The reply goes to stdout, and what Capy does goes to stderr, so `capyctl run "..." > reply.md` saves only the reply.
 Ctrl+C once stops following and leaves the thread running. Ctrl+C twice exits at once.
 
 ## Where Capy works
@@ -92,7 +92,7 @@ run a command, ask a person, retry after a delay, or use another option.
 A CI job has no Capy device, so point it at one that runs `capy dock`, for example a build server:
 
 ```yaml
-- run: npx -y capy-cli run --device "$CAPY_DEVICE_ID" --timeout 1800 --json "Update the snapshot tests for the new date format and open a pull request." > capy.ndjson
+- run: npx -y capyctl run --device "$CAPY_DEVICE_ID" --timeout 1800 --json "Update the snapshot tests for the new date format and open a pull request." > capy.ndjson
   env:
     CAPY_API_KEY: ${{ secrets.CAPY_API_KEY }}
     CAPY_DEVICE_ID: ${{ vars.CAPY_DEVICE_ID }}
@@ -104,7 +104,7 @@ Use a key of a Capy [service user](https://docs.capy.ai/admin/members) in CI, no
 
 | Variable | What it does |
 |---|---|
-| `CAPY_API_KEY` | The Capy API key. capy-acp, capy-mcp-server and capy-cli share the key that setup saves |
+| `CAPY_API_KEY` | The Capy API key. capy-acp, capy-mcp-server and capyctl share the key that setup saves |
 | `CAPY_DEVICE_ID` | The default Capy device for `--device` |
 | `NO_COLOR` | No colors on stderr |
 
