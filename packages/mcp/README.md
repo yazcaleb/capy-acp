@@ -2,6 +2,9 @@
 
 # capy-mcp-server
 
+> [!NOTE]
+> This package gets no more updates. It still installs from npm, and it keeps working for as long as Capy's API allows.
+
 An MCP server that lets your coding agent hand work to [Capy](https://capy.ai). Claude Code, Codex, Cursor, Grok Build,
 Grok Bot and Conductor's agents can start a Capy thread, wait for it with live progress, answer its questions, and come
 back for the reply and the pull request.

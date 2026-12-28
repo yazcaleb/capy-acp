@@ -2,6 +2,9 @@
 
 # capy-acp
 
+> [!NOTE]
+> This package gets no more updates. It still installs from npm, and it keeps working for as long as Capy's API allows.
+
 capy-acp runs [Capy](https://capy.ai) coding-agent threads from an [Agent Client Protocol](https://agentclientprotocol.com)
 (ACP) client, such as T3 Code. Each ACP session is a Capy thread on the Capy device of this machine. The agent works in the
 folder that you open, with your tools. Device threads use no Capy machine time. The model runs on your connected subscription,

@@ -2,6 +2,9 @@
 
 # capyctl
 
+> [!NOTE]
+> This package gets no more updates. It still installs from npm, and it keeps working for as long as Capy's API allows.
+
 [Capy](https://capy.ai) threads from a terminal, a script or a CI job. Start a thread, watch Capy work, answer its
 questions, and get the pull request, without leaving the shell.
 

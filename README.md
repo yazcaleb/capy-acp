@@ -2,6 +2,10 @@
 
 # Capy, from your tools
 
+> [!NOTE]
+> These packages get no more updates. They still install from npm, and they keep working for as long as Capy's API allows.
+> The code is MIT licensed, so you can fork it.
+
 Three small packages that put [Capy](https://capy.ai) coding-agent threads where you already work. A community
 project: Capy did not make it.
 
